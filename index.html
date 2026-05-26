@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOT STAR – AI Kitchen Builder & Agentic Procurement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- Animated background -->
+<div class="bg-animated"></div>
+<canvas id="particles-canvas"></canvas>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav class="navbar">
+  <div id="navbar-logo" class="navbar-logo" style="cursor:pointer">
+    <div class="logo-icon">🏠</div>
+    <span class="logo-dot">DOT</span>&nbsp;<span class="logo-star">STAR</span>
+  </div>
+
+  <div class="navbar-steps">
+    <div class="step-item active" onclick="navigate('wizard')">
+      <div class="step-num">1</div>
+      <span>Design</span>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step-item" onclick="navigate('results')">
+      <div class="step-num">2</div>
+      <span>Results</span>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step-item" onclick="navigate('bom')">
+      <div class="step-num">3</div>
+      <span>Materials</span>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step-item" onclick="navigate('optimizer')">
+      <div class="step-num">4</div>
+      <span>Optimize</span>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step-item" onclick="navigate('vendors')">
+      <div class="step-num">5</div>
+      <span>Vendors</span>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step-item" onclick="navigate('shopping')">
+      <div class="step-num">6</div>
+      <span>Shop</span>
+    </div>
+  </div>
+
+  <div class="navbar-actions">
+    <button class="btn btn-secondary btn-sm" onclick="navigate('shopping')">View Plan</button>
+    <button class="btn btn-primary btn-sm" onclick="navigate('wizard');initWizard()">New Design</button>
+  </div>
+
+  <div id="navbar-progress" class="navbar-progress" style="width:0%"></div>
+</nav>
+
+<!-- ============================================================
+     LANDING VIEW
+     ============================================================ -->
+<div id="view-landing" class="view active">
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>🚀</span> Powered by Agentic AI
+      </div>
+
+      <h1>Design Your Dream<br>Kitchen with AI</h1>
+
+      <p class="hero-sub">
+        DOT STAR combines generative AI with agentic procurement to design,
+        spec, and source your perfect kitchen — automatically.
+      </p>
+
+      <button class="btn btn-cta" onclick="navigate('wizard');initWizard()">
+        🏠 Start Designing Your Dream Kitchen
+      </button>
+
+      <!-- Stats -->
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-market">$0B+</div>
+          <div class="stat-label">Market Opportunity</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-competitors">0</div>
+          <div class="stat-label">Full-Stack Competitors</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-growth">0x</div>
+          <div class="stat-label">Revenue Growth Target</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Cards -->
+  <section class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Platform Capabilities</span>
+        <h2>The Full-Stack Kitchen Platform</h2>
+        <p>From concept to cart in minutes, not months</p>
+      </div>
+      <div class="feature-cards">
+        <div class="feature-card section-fade">
+          <div class="feature-icon">🤖</div>
+          <h3>AI Design Engine</h3>
+          <p>Generate 3 optimized floor plans from your room dimensions in seconds. L-Shape, U-Shape, and Galley layouts with ergonomic scoring and work-triangle analysis.</p>
+        </div>
+        <div class="feature-card section-fade">
+          <div class="feature-icon">⚡</div>
+          <h3>Agentic Procurement</h3>
+          <p>Our AI agent runs the PERCEIVE → PLAN → ACT → EVALUATE → DECIDE loop to find the best products from 8 vendors, automatically optimizing your budget without sacrificing quality.</p>
+        </div>
+        <div class="feature-card section-fade">
+          <div class="feature-icon">💰</div>
+          <h3>Affiliate Revenue Engine</h3>
+          <p>Every purchase generates platform revenue through embedded affiliate commissions (4–12%). Track real-time earnings on your personalized shopping plan dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competitor Matrix -->
+  <section class="matrix-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Competitive Analysis</span>
+        <h2>DOT STAR vs. The Market</h2>
+        <p>The only platform with the complete AI-to-purchase stack</p>
+      </div>
+
+      <div class="card">
+        <div style="overflow-x:auto">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th style="width:35%">Feature</th>
+                <th class="dotstar-col">⭐ DOT STAR</th>
+                <th>Houzz</th>
+                <th>IKEA</th>
+                <th>Planner5D</th>
+              </tr>
+            </thead>
+            <tbody id="competitor-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:48px">
+        <button class="btn btn-cta" onclick="navigate('wizard');initWizard()">
+          Start Free Design Now →
+        </button>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /view-landing -->
+
+
+<!-- ============================================================
+     WIZARD VIEW
+     ============================================================ -->
+<div id="view-wizard" class="view hidden">
+  <div class="container" style="max-width:900px">
+
+    <div class="wizard-header">
+      <span class="section-label">Kitchen Design Wizard</span>
+      <h2>Configure Your Kitchen</h2>
+    </div>
+
+    <!-- Step indicator -->
+    <div class="wizard-steps-indicator">
+      <div class="wiz-step active">
+        <div class="wiz-step-num">1</div>
+        <div class="wiz-step-label">Room Setup</div>
+      </div>
+      <div class="wiz-connector"></div>
+      <div class="wiz-step">
+        <div class="wiz-step-num">2</div>
+        <div class="wiz-step-label">Style</div>
+      </div>
+      <div class="wiz-connector"></div>
+      <div class="wiz-step">
+        <div class="wiz-step-num">3</div>
+        <div class="wiz-step-label">Budget</div>
+      </div>
+    </div>
+
+    <!-- ---- STEP 1: Room Setup ---- -->
+    <div id="wiz-step-1" class="wizard-step-panel active">
+      <div class="card card-lg">
+        <h3 style="margin-bottom:28px">Room Dimensions</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Length (ft)</label>
+            <input type="number" id="room-length" class="form-input" value="16" min="6" max="40" placeholder="16">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Width (ft)</label>
+            <input type="number" id="room-width" class="form-input" value="12" min="6" max="40" placeholder="12">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Height (ft)</label>
+            <input type="number" id="room-height" class="form-input" value="9" min="7" max="16" placeholder="9">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:8px">
+          <label class="form-label">Room Shape</label>
+          <div class="radio-cards">
+            <label class="radio-card selected" data-shape="L">
+              <input type="radio" name="shape" value="L" checked>
+              <div class="radio-card-icon">⌐</div>
+              <div class="radio-card-label">L-Shape</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:4px">Two walls</div>
+            </label>
+            <label class="radio-card" data-shape="U">
+              <input type="radio" name="shape" value="U">
+              <div class="radio-card-icon">⊔</div>
+              <div class="radio-card-label">U-Shape</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:4px">Three walls</div>
+            </label>
+            <label class="radio-card" data-shape="G">
+              <input type="radio" name="shape" value="G">
+              <div class="radio-card-icon">≡</div>
+              <div class="radio-card-label">Galley</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:4px">Two parallel</div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Special Features</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item" data-feature="island">
+              <input type="checkbox">
+              <span class="checkbox-mark"></span>
+              <span>🏝️ Kitchen Island</span>
+            </label>
+            <label class="checkbox-item" data-feature="pantry">
+              <input type="checkbox">
+              <span class="checkbox-mark"></span>
+              <span>🗄️ Walk-in Pantry</span>
+            </label>
+            <label class="checkbox-item" data-feature="bay-window">
+              <input type="checkbox">
+              <span class="checkbox-mark"></span>
+              <span>🪟 Bay Window</span>
+            </label>
+            <label class="checkbox-item" data-feature="double-sink">
+              <input type="checkbox">
+              <span class="checkbox-mark"></span>
+              <span>🚿 Double Sink</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- STEP 2: Style Selection ---- -->
+    <div id="wiz-step-2" class="wizard-step-panel">
+      <div class="card card-lg">
+        <h3 style="margin-bottom:8px">Choose Your Kitchen Style</h3>
+        <p style="margin-bottom:28px;font-size:14px">Select a style that reflects your personality and taste</p>
+        <div id="style-grid" class="style-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- STEP 3: Budget & Preferences ---- -->
+    <div id="wiz-step-3" class="wizard-step-panel">
+      <div class="card card-lg">
+        <h3 style="margin-bottom:28px">Budget & Preferences</h3>
+
+        <div class="budget-section">
+          <label class="form-label">Total Budget</label>
+          <div class="budget-display" id="budget-display">$50,000</div>
+          <input type="range" id="budget-slider" class="range-slider" min="5000" max="200000" step="1000" value="50000">
+          <div class="range-labels">
+            <span>$5,000</span>
+            <span>$50,000</span>
+            <span>$100,000</span>
+            <span>$200,000</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-group">
+          <label class="form-label">Top Priority</label>
+          <div class="priority-options">
+            <button class="priority-btn" data-priority="Cost">💵 Cost Savings</button>
+            <button class="priority-btn selected" data-priority="Quality">⭐ Quality First</button>
+            <button class="priority-btn" data-priority="Speed">⚡ Fast Delivery</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Appliances to Keep (Already Owned)</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item" data-appliance="fridge">
+              <input type="checkbox">
+              <span class="checkbox-mark"></span>
+              <span>🧊 Refrigerator</span>
+            </label>
+            <label class="checkbox-item" data-appliance="stove">
+              <input type="checkbox">
+              <span class="checkbox-mark"></span>
+              <span>🔥 Stove / Range</span>
+            </label>
+            <label class="checkbox-item" data-appliance="dishwasher">
+              <input type="checkbox">
+              <span class="checkbox-mark"></span>
+              <span>🍽️ Dishwasher</span>
+            </label>
+            <label class="checkbox-item" data-appliance="microwave">
+              <input type="checkbox">
+              <span class="checkbox-mark"></span>
+              <span>📡 Microwave</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="background:rgba(200,134,10,0.08);border:1px solid rgba(200,134,10,0.2);border-radius:var(--radius-sm);padding:16px;margin-top:8px">
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6">
+            🤖 <strong style="color:var(--accent)">AI will generate</strong> 3 optimized layouts based on your dimensions, style, and budget. Each layout includes a detailed BOM with vendor pricing and affiliate commission tracking.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="wizard-nav">
+      <button id="wiz-prev" class="btn btn-ghost btn-lg" onclick="wizardPrev()" style="display:none">
+        ← Back
+      </button>
+      <div style="flex:1"></div>
+      <button id="wiz-next" class="btn btn-primary btn-lg" onclick="wizardNext()">
+        <span class="btn-text">Continue</span>
+        <div class="spinner">
+          <div style="width:16px;height:16px;border:2px solid rgba(0,0,0,0.3);border-top-color:#000;border-radius:50%;animation:spin 0.6s linear infinite"></div>
+        </div>
+      </button>
+    </div>
+
+  </div>
+</div><!-- /view-wizard -->
+
+
+<!-- ============================================================
+     LOADING VIEW
+     ============================================================ -->
+<div id="view-loading" class="view hidden">
+  <div class="loading-container">
+    <div class="loading-orb">
+      <div class="orb-ring orb-ring-1"></div>
+      <div class="orb-ring orb-ring-2"></div>
+      <div class="orb-ring orb-ring-3"></div>
+      <div class="orb-center">🤖</div>
+    </div>
+
+    <h3 style="margin-bottom:8px">AI Design Engine</h3>
+    <p style="font-size:14px">Generating your personalized kitchen designs...</p>
+
+    <ul class="loading-steps">
+      <li class="loading-step">
+        <div class="step-dot"></div>
+        <span>Analyzing room dimensions...</span>
+      </li>
+      <li class="loading-step">
+        <div class="step-dot"></div>
+        <span>Generating 3 optimal layouts...</span>
+      </li>
+      <li class="loading-step">
+        <div class="step-dot"></div>
+        <span>Calculating materials & quantities...</span>
+      </li>
+      <li class="loading-step">
+        <div class="step-dot"></div>
+        <span>Optimizing for your budget...</span>
+      </li>
+      <li class="loading-step">
+        <div class="step-dot"></div>
+        <span>Finalizing AI recommendations...</span>
+      </li>
+    </ul>
+  </div>
+</div><!-- /view-loading -->
+
+
+<!-- ============================================================
+     RESULTS VIEW
+     ============================================================ -->
+<div id="view-results" class="view hidden">
+  <div class="container">
+
+    <div class="page-header">
+      <div class="page-title-area">
+        <span class="section-label">AI Generated</span>
+        <h2>Your 3 Optimized Kitchen Layouts</h2>
+        <p>Select a layout to proceed with material selection</p>
+      </div>
+      <button class="btn btn-ghost" onclick="navigate('wizard')">← Modify Design</button>
+    </div>
+
+    <div id="results-grid" class="results-grid">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="results-actions">
+      <button class="btn btn-primary btn-lg" onclick="proceedWithLayout()">
+        Proceed with Selected Layout →
+      </button>
+    </div>
+
+  </div>
+</div><!-- /view-results -->
+
+
+<!-- ============================================================
+     BOM VIEW
+     ============================================================ -->
+<div id="view-bom" class="view hidden">
+  <div class="container" style="max-width:1300px">
+
+    <div class="page-header">
+      <div class="page-title-area">
+        <span class="section-label">Bill of Materials</span>
+        <h2>Customize Your Materials</h2>
+        <p>Select products for each category — BOM updates live</p>
+      </div>
+      <div class="page-header-actions" style="display:flex;gap:12px">
+        <button class="btn btn-ghost" onclick="exportBOMPDF()">Export PDF</button>
+        <button class="btn btn-primary" onclick="navigate('optimizer')">Run AI Optimization →</button>
+      </div>
+    </div>
+
+    <div class="bom-layout">
+
+      <!-- LEFT: Product Selector -->
+      <div class="bom-left">
+        <div class="card">
+          <h3 style="margin-bottom:16px">Material Selection</h3>
+          <div id="cat-tabs" class="cat-tabs">
+            <!-- Tabs populated by JS -->
+          </div>
+          <div id="products-panel" class="products-panel">
+            <!-- Products populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: BOM Table -->
+      <div class="bom-right">
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:20px 20px 0">
+            <div class="bom-header">
+              <h3>Live Bill of Materials</h3>
+              <span class="badge badge-accent" id="bom-item-count">7 items</span>
+            </div>
+          </div>
+          <div class="bom-table-wrapper">
+            <table class="bom-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Category</th>
+                  <th>Qty</th>
+                  <th>Unit Price</th>
+                  <th>Total</th>
+                  <th>Vendor</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="bom-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+              <tfoot>
+                <tr class="bom-total-row">
+                  <td colspan="4" style="text-align:right">Total Estimated Cost</td>
+                  <td id="bom-total" style="color:var(--accent)">—</td>
+                  <td colspan="2"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div style="padding:20px">
+            <!-- Budget Bar -->
+            <div class="budget-bar-section">
+              <div class="budget-bar-labels">
+                <span>Budget Used: <strong id="budget-spent" style="color:var(--accent)">—</strong></span>
+                <span id="budget-pct" style="color:var(--text-muted)">—</span>
+                <span>Remaining: <strong id="budget-remaining" style="color:var(--success)">—</strong></span>
+              </div>
+              <div class="budget-bar-track">
+                <div id="budget-bar-fill" class="budget-bar-fill safe" style="width:0%"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-top:4px">
+                <span>$0</span>
+                <span>Budget: <strong style="color:var(--text-secondary)" id="budget-limit-label">—</strong></span>
+                <span id="budget-max-label">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div><!-- /view-bom -->
+
+
+<!-- ============================================================
+     OPTIMIZER VIEW
+     ============================================================ -->
+<div id="view-optimizer" class="view hidden">
+  <div class="container" style="max-width:1100px">
+
+    <div class="page-header">
+      <div class="page-title-area">
+        <span class="section-label">Agentic AI Optimizer</span>
+        <h2>Budget Optimization Engine</h2>
+        <p>AI agent autonomously finds the best product substitutions</p>
+      </div>
+      <button class="btn btn-ghost" onclick="navigate('bom')">← Back to BOM</button>
+    </div>
+
+    <div class="optimizer-layout">
+
+      <!-- Left: Agent visualization -->
+      <div>
+        <div class="card" style="text-align:center;padding:32px">
+          <h3 style="margin-bottom:24px">Agentic Reasoning Loop</h3>
+
+          <div class="agent-circle">
+            <svg id="agent-svg" viewBox="0 0 300 300" class="agent-svg"></svg>
+            <div class="agent-center" style="animation:none">
+              <div class="agent-center-icon">🧠</div>
+              <div class="agent-center-text">AI Agent</div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-lg" onclick="runAgentOptimization()" style="width:100%;margin-top:8px">
+            🚀 Run AI Optimization
+          </button>
+
+          <div id="savings-card" class="savings-card" style="display:none">
+            <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Potential Savings</div>
+            <div class="savings-amount" id="savings-amount">$0</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:6px">While maintaining quality ≥ 8.5/10</div>
+            <button id="apply-optimizations-btn" class="btn btn-success" style="margin-top:16px;width:100%" onclick="applyOptimizations()" disabled>
+              Apply Optimizations →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Agent log -->
+      <div>
+        <div class="card" style="height:100%">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <h3>Agent Reasoning Log</h3>
+            <span class="badge badge-primary">Live</span>
+          </div>
+
+          <div id="agent-log" class="agent-log">
+            <div style="color:var(--text-muted);font-size:12px;padding:20px 0;text-align:center">
+              Click "Run AI Optimization" to start the agentic reasoning process...
+            </div>
+          </div>
+
+          <div style="margin-top:20px">
+            <h4 style="margin-bottom:14px;font-size:14px">Optimization Summary</h4>
+            <div class="opt-summary-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div class="card card-sm" style="text-align:center">
+                <div style="font-size:1.3rem;font-weight:800;color:var(--success)" id="opt-savings-display">—</div>
+                <div class="stat-label">Total Savings</div>
+              </div>
+              <div class="card card-sm" style="text-align:center">
+                <div style="font-size:1.3rem;font-weight:800;color:var(--accent)" id="opt-quality-display">—</div>
+                <div class="stat-label">Avg Quality Score</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div><!-- /view-optimizer -->
+
+
+<!-- ============================================================
+     VENDOR COMPARISON VIEW
+     ============================================================ -->
+<div id="view-vendors" class="view hidden">
+  <div class="container" style="max-width:1200px">
+
+    <div class="page-header">
+      <div class="page-title-area">
+        <span class="section-label">Vendor Marketplace</span>
+        <h2>Compare Vendors & Prices</h2>
+        <p>Best value highlighted for each category</p>
+      </div>
+      <button class="btn btn-primary" onclick="navigate('shopping')">Proceed to Shopping Plan →</button>
+    </div>
+
+    <!-- Vendor legend -->
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px" id="vendor-legend">
+      <!-- Populated by JS via inline rendering -->
+    </div>
+
+    <div id="vendor-tables">
+      <!-- Populated by JS -->
+    </div>
+
+  </div>
+</div><!-- /view-vendors -->
+
+
+<!-- ============================================================
+     SHOPPING PLAN VIEW
+     ============================================================ -->
+<div id="view-shopping" class="view hidden">
+  <div class="container" style="max-width:1300px">
+
+    <div class="page-header">
+      <div class="page-title-area">
+        <span class="section-label">Final Shopping Plan</span>
+        <h2>Your Complete Kitchen Order</h2>
+        <p>Ready to purchase — affiliate links embedded</p>
+      </div>
+      <div class="page-header-actions" style="display:flex;gap:12px">
+        <button class="btn btn-ghost" onclick="copyShareLink()">🔗 Share Design</button>
+        <button class="btn btn-primary" onclick="exportBOMPDF()">Export PDF</button>
+      </div>
+    </div>
+
+    <!-- Summary stats -->
+    <div class="shopping-summary">
+      <div class="summary-stat">
+        <div class="summary-stat-value text-accent" id="summary-total">—</div>
+        <div class="summary-stat-label">Total Cost</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-stat-value" id="summary-vendors">—</div>
+        <div class="summary-stat-label">Vendors</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-stat-value" id="summary-items">—</div>
+        <div class="summary-stat-label">Line Items</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-stat-value text-success" id="summary-delivery">—</div>
+        <div class="summary-stat-label">Max Delivery</div>
+      </div>
+    </div>
+
+    <div class="shopping-layout">
+
+      <!-- Main table -->
+      <div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:18px 20px;border-bottom:1px solid var(--border)">
+            <h3>Order Summary</h3>
+          </div>
+          <div class="shopping-table-wrapper">
+            <table class="shopping-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Category</th>
+                  <th>Qty</th>
+                  <th>Unit Price</th>
+                  <th>Total</th>
+                  <th>Vendor</th>
+                  <th>Delivery</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="shopping-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+              <tfoot>
+                <tr class="bom-total-row">
+                  <td colspan="4" style="text-align:right;padding:14px 20px">Grand Total</td>
+                  <td id="shopping-total" style="color:var(--accent);font-size:16px;padding:14px 14px">—</td>
+                  <td colspan="3"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right sidebar -->
+      <div>
+
+        <!-- Commission tracker -->
+        <div class="commission-card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h4>Platform Revenue</h4>
+            <span class="badge badge-accent">Affiliate</span>
+          </div>
+          <p style="font-size:12px;margin:6px 0 0;color:var(--text-muted)">Estimated commissions from this order</p>
+          <ul class="commission-items" id="commission-list">
+            <!-- Populated by JS -->
+          </ul>
+          <div class="commission-total">
+            <span>Total Commission</span>
+            <span id="commission-total">—</span>
+          </div>
+        </div>
+
+        <!-- Donut chart -->
+        <div class="donut-card">
+          <h4 style="margin-bottom:16px">Budget Breakdown</h4>
+          <canvas id="budget-donut-chart" width="180" height="180"></canvas>
+          <ul class="chart-legend" id="chart-legend">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+
+        <!-- Share link -->
+        <div class="share-section" style="margin-top:20px">
+          <h4 style="margin-bottom:6px">Share Design</h4>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:0">Share your kitchen design with a contractor or designer</p>
+          <input type="text" id="share-link-input" class="share-link-input" readonly>
+          <button class="btn btn-secondary" style="width:100%" onclick="copyShareLink()">Copy Share Link</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div><!-- /view-shopping -->
+
+
+<!-- Toast container -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- Scripts -->
+<script src="data.js"></script>
+<script src="kitchen-renderer.js"></script>
+<script src="app.js"></script>
+
+<script>
+  // DOT STAR — no additional patches needed; all logic handled in app.js
+</script>
+
+</body>
+</html>
